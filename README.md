@@ -1,16 +1,24 @@
 # AETHER LoadConnect
 
-Android-first MVP starter for a Punjab-wide loading vehicle and construction machinery marketplace.
+Android-first transport marketplace for Punjab, Pakistan: goods vehicles, heavy transport and construction machinery, with a dedicated empty-return-trip marketplace.
 
-## MVP scope
-- Customer booking with pickup, destination, cargo weight, vehicle category and indicative fare.
-- Owner/driver vehicle registration with owner-defined rates and declared capacity.
-- Dedicated **Empty Vehicles** return-trip listings.
-- PKR pricing; Urdu/English-ready structure.
-- Admin approval required before a vehicle can accept bookings.
+## Product scope
+- Customer booking: pickup, destination, cargo weight, vehicle category and owner-based fare estimate.
+- Owner/driver onboarding: owner-selected rate model, vehicle capacity, registration details and driver/operator licence.
+- Vehicle approval before it appears in customer search.
+- Empty return trips: route, departure, available capacity, owner-set rate and explicit consent before a driver phone number is shown.
+- PKR pricing and Urdu/English-ready Android interface.
+- Planned payment methods: cash, JazzCash, Easypaisa and bank transfer. Initial reconciliation is manual; no payment PIN/OTP is collected.
 
-## Current status
-Prototype only. No live backend, maps/route API, SMS OTP, payment gateway, admin authentication or production booking flow is connected. Sample fares/listings are illustrative and not live offers.
+## Repository status
+- `app/`: Android Jetpack Compose prototype with the refreshed modern UI. The current APK is a debug/test build.
+- `backend/`: Cloudflare Workers + D1 API source and database schema for accounts, vehicles, bookings and empty-return trips. It is source code only until a Cloudflare D1 database is created, secrets are configured and the Worker is deployed.
+- `docs/MVP-PLAN.md`: staged product plan.
 
-## Safety
-Verify capacity from vehicle documents. A driver/operator is mandatory. Never request or store payment PINs, OTPs or account passwords. Start with cash/manual payment reconciliation; integrate merchant APIs only after approval and fee review.
+## Setup
+See [backend deployment instructions](backend/README.md) before attempting to connect real users. Do not commit secrets or credentials.
+
+## Not production-ready yet
+The API is not deployed or connected to the Android client. SMS OTP, secure document/photo uploads, live maps/distance routing, admin dashboard, merchant payment checkout, request throttling, backups, privacy/terms and a security review remain required before a public launch. Demo listings and fare values are not live offers.
+
+Vehicle load limits must be verified from documents. Driver/operator is mandatory. Never request or store JazzCash/Easypaisa PINs, OTPs or account passwords. No paid service should be enabled without explicit approval.
