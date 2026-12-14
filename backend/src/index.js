@@ -117,7 +117,7 @@ export default {
    }
    if(p==="/api/empty-trips"&&req.method==="GET") {
     const from=str(u.searchParams.get("from"),120),to=str(u.searchParams.get("to"),120);
-    const rows=await env.DB.prepare("SELECT e.id,e.origin,e.destination,e.departure_at,e.available_capacity_tons,e.rate_type,e.rate_amount,e.contact_visible,v.vehicle_type,v.driver_name,v.driver_phone FROM empty_trips e JOIN vehicles v ON v.id=e.vehicle_id WHERE e.status='active' AND e.expires_at>CURRENT_TIMESTAMP AND v.verification_status='approved' AND (?='' OR lower(e.origin) LIKE lower(?)) AND (?='' OR lower(e.destination) LIKE lower(?)) ORDER BY e.departure_at LIMIT 100").bind(from,"%"+from+"%",to,"%"+to+"%").all();
+    const rows=await env.DB.prepare("SELECT e.id,e.origin,e.destination,e.departure_at,e.available_capacity_tons,e.rate_type,e.rate_amount,e.contact_visible,v.vehicle_type,v.driver_name,v.driver_phone FROM empty_trips e JOIN vehicles v ON v.id=e.vehicle_id WHERE e.status='active' AND datetime(e.expires_at)>CURRENT_TIMESTAMP AND v.verification_status='approved' AND (?='' OR lower(e.origin) LIKE lower(?)) AND (?='' OR lower(e.destination) LIKE lower(?)) ORDER BY e.departure_at LIMIT 100").bind(from,"%"+from+"%",to,"%"+to+"%").all();
     return reply({trips:rows.results.map(({driver_phone,contact_visible,...t})=>({...t,contact_phone:contact_visible?driver_phone:null}))});
    }
    if(p==="/api/empty-trips/mine"&&req.method==="GET") {
