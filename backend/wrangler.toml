@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "loadconnect"
-database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+database_id = "1479dcc2-68d3-4b86-8970-cdaabba3c3f0"
 
 [vars]
 APP_NAME = "AETHER LoadConnect"
